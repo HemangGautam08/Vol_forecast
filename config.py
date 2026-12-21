@@ -17,9 +17,9 @@ MAX_CALLS_PER_MIN = 180      # free plan allows 200; keep a margin
 
 # Sample and the development / test split (all dates inclusive)
 SAMPLE_START = "2022-01-03"
-SAMPLE_END = "2026-12-18"
+SAMPLE_END = "2026-12-17"
 DEV_START, DEV_END = "2022-03-01", "2024-06-28"
-TEST_START, TEST_END = "2024-07-01", "2026-12-18"
+TEST_START, TEST_END = "2024-07-01", "2026-12-17"
 
 # Universe
 UNIVERSE_RANK_START = "2021-10-01"   # ranking window, before the sample

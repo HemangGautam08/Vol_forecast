@@ -24,7 +24,7 @@ date
 2026                  1.0  1.022           1.0  1.000
 (the panel uses the largest print; anything above 1 is other venues' small matches)
 
-== 3a 16:00 bar volume / closing cross (>= 2 means Alpaca's bars count the cross twice) ==
+== 3 16:00 bar volume / closing cross (>= 2 means Alpaca's bars count the cross twice) ==
 count    61719.00
 mean         1.24
 std         10.31
@@ -36,7 +36,7 @@ min          0.00
 99%          2.59
 max       2558.08
 
-== 3 closing auction volume above the 16:00 bar volume ==
+== 4 closing auction volume above the 16:00 bar volume ==
 7718 of 61719 stock-days (12.5%); nonzero means some prints land after 16:00:59
 ticker
 CVX    911
@@ -50,7 +50,7 @@ HRL    510
 SYK    509
 MCO    507
 
-== 4 regular-session volume / Alpaca daily volume ==
+== 5 regular-session volume / Alpaca daily volume ==
            1%    50%    99%    max
 bucket                            
 large   0.647  0.932  0.989  0.999
@@ -68,22 +68,23 @@ ticker       date day_type     v_day  v_daily_alpaca    ratio
    TFX 2024-05-28   normal  422872.0         1116980 0.378585
    GPC 2025-12-15   normal  851575.0         2209801 0.385363
    TFX 2024-05-23   normal  404014.0         1042787 0.387437
+Alpaca's daily bar also counts trades outside 09:30-16:00 (pre-market and after-hours); the panel's volume does not. The ratio is lowest on days with heavy trading outside regular hours, such as news or earnings released before the open or after the close.
 
-== 5 median closing auction share of the day ==
+== 6 median closing auction share of the day ==
 day_type monthly_opex   msci normal quarterly russell
 bucket                                               
 large           14.9%  29.8%  14.0%     37.8%   32.9%
 mega            13.4%  27.6%  13.0%     37.1%   28.6%
 mid             18.5%  31.8%  16.0%     45.3%   32.5%
 
-== 6 median share of the day after 15:30 (continuous + auction) ==
+== 7 median share of the day after 15:30 (continuous + auction) ==
 day_type monthly_opex   msci normal quarterly russell
 bucket                                               
 large           34.9%  50.1%  34.5%     52.8%   49.1%
 mega            28.7%  44.3%  28.6%     48.9%   44.9%
 mid             41.7%  54.3%  39.7%     61.2%   54.4%
 
-== 1a median minutes with a bar before 15:30 (of 360) and median price, fewest first ==
+== 8 median minutes with a bar before 15:30 (of 360) and median price, fewest first ==
         minutes_before_1530  price
 ticker                            
 TFX                   215.0  208.0
@@ -100,8 +101,8 @@ SYK                   344.0  315.0
 BRO                   348.0   72.0
 correlation of minutes with price across tickers: -0.31
 
-== 7 opening cross: share of stock-days with one before 15:30, and share printed late ==
-all: cross found 100.0%; after 09:31:00 7.1%; after 09:35:00 0.4%; printed at or after 15:30 (set missing): 0
+== 9 opening cross: share of stock-days with one before 15:30, and share printed late ==
+all: cross found almost 100%; after 09:31:00 7.1%; after 09:35:00 0.4%; printed at or after 15:30 (set missing): 0
 seconds after 09:30, quantiles: {0.5: 1.0, 0.9: 19.5, 0.99: 245.8, 1.0: 837.4}
 by ticker, latest opens first:
        has_cross after_09:31 after_09:35
@@ -127,7 +128,7 @@ HD         99.9%        1.3%        0.0%
 GNRC       99.9%        1.1%        0.0%
 VZ         99.9%        1.1%        0.0%
 
-== 8 excluded stock-days by reason ==
+== 10 excluded stock-days by reason ==
 exclude_reason
 half_day            500
 no_closing_print     31
@@ -144,7 +145,7 @@ LUV     11
 GPC     11
 AMAT    11
 
-== 9 sessions by day type and period ==
+== 11 sessions by day type and period ==
 period        dev  test  warmup
 day_type                       
 monthly_opex   18    20       2

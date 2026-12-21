@@ -33,7 +33,7 @@ Day type
 Part of the volume after 15:30
   continuous 15:30-15:59         613    0.368  0.331  0.269  0.236      36.0%    28.7%    12.4%
   closing auction                613    0.423  0.409  0.436  0.388       8.3%     5.1%    11.1%
-B3 used instead of the model on 1,104 of 30,624 stock-days: 1,100 index days, 4 with no opening auction.
+B3 used instead of the model on 1,104 of 30,624 stock-days: 1,100 index days, 4 with a missing opening-auction input.
 
 2. Development check
 --------------------
@@ -55,13 +55,14 @@ Day type
 Part of the volume after 15:30
   continuous 15:30-15:59         372    0.350  0.310  0.250  0.215      38.6%    30.7%    14.0%
   closing auction                372    0.461  0.446  0.470  0.438       5.1%     1.7%     6.8%
-B3 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 with no opening auction.
+B3 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 with a missing opening-auction input.
 
 3. Model coefficients, fit on the whole development period
 ----------------------------------------------------------
 Target log(B3 / actual volume after 15:30). One OLS per size bucket. Features are
 surprises against B3's day forecast x the usual share of the day in that window, clipped
-to +/-3. A positive coefficient means a busier window raises the forecast. R2 is out of
+to +/-3. Roughly, a positive coefficient means a busier window raises the forecast (the windows
+are nested, so the coefficients are not separate effects). R2 is out of
 sample, of log(B3 / actual) on test days where the model was used; "all" pools the buckets.
 
                           mega  large    mid    all

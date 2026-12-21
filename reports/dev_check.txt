@@ -32,7 +32,7 @@ Day type
 Part of the volume after 15:30
   continuous 15:30-15:59         372    0.350  0.310  0.250  0.215      38.6%    30.7%    14.0%
   closing auction                372    0.461  0.446  0.470  0.438       5.1%     1.7%     6.8%
-B3 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 with no opening auction.
+B3 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 with a missing opening-auction input.
 
 2. B3 coefficients, fit 2022-03-01 to 2022-12-31
 ------------------------------------------------

@@ -40,7 +40,9 @@ The model predicts how far B3 is likely to be from the actual volume after 15:30
 
 `final forecast = B3 × exp(−predicted log error)`
 
-The model does not try to fit separate regressions for quarterly option expiry, Russell reconstitution or MSCI review days. On those days it uses B3 instead. It also uses B3 when no opening-auction print is available by 15:30. Monthly option-expiry days are tracked separately in the reports, but are not part of this fallback rule.
+The model does not try to fit separate regressions for quarterly option expiry, Russell reconstitution or MSCI review days. On those days it uses B3 instead. It also uses B3 when an intraday input is missing: no opening-auction print by 15:30, or too few opening prints in the previous 20 sessions to set its usual share. Monthly option-expiry days are tracked separately in the reports, but are not part of this fallback rule.
+
+On quarterly expiry days B1 scores better than B3 (test RMSE 0.976 against 1.070; development 0.825 against 0.932), because the closing auction on those days is far larger than usual and only today's volume reflects it. A separate fallback for each day type was not adopted: the development period has only six quarterly expiry days, so choosing a baseline per day type would be fitted to very few observations and adds rules for little evidence. Using B1, or a dedicated quarterly-expiry adjustment, is a possible extension once more of these days are available.
 
 ## Data and sample
 
@@ -56,7 +58,7 @@ The universe contains 50 companies that were S&P 500 members on **31 December 20
 
 A company had to have daily bars for at least 98% of sample sessions and still have a bar on the final session to qualify. This keeps the panel usable, but introduces survivorship bias. The selected stocks are listed in `universe.csv`; `universe_report.txt` records the selection.
 
-The sample starts on **3 January 2022**. The included reports run through **17 December 2026**. Half-days, stock-days without a closing-auction print, and rows without a daily bar are excluded. `config.py` is currently set to 18 December 2026, so a fresh download may include that session if Alpaca returns the data.
+The sample starts on **3 January 2022**. The included reports run through **17 December 2026**. Half-days, stock-days without a closing-auction print, and rows without a daily bar are excluded.
 
 The development and test periods are kept separate:
 
@@ -88,7 +90,7 @@ Other reports:
 
 ## Running the project
 
-You need Python 3.13 and Alpaca API credentials with access to the SIP feed. Raw and processed market data is stored in `~/vol_data`, outside the repository.
+The project was tested on Python 3.13. You need Alpaca API credentials with access to the SIP feed. Raw and processed market data is stored in `~/vol_data`, outside the repository.
 
 Install the dependencies and add your credentials to `.env`:
 
@@ -130,6 +132,8 @@ This writes `reports/dev_check.txt` and does not score the final test period. To
 | File | Purpose |
 | --- | --- |
 | `config.py` | Dates, universe bands, API settings and data paths |
+| `src/alpaca_client.py` | Alpaca API client: keys, rate limit, retries and pagination |
+| `src/common.py` | Trading calendar, time-zone and trade-condition helpers |
 | `src/fetch_universe.py` | Selects the 50 stocks and writes `universe.csv` |
 | `src/fetch_bars.py` | Downloads one-minute SIP bars |
 | `src/fetch_auctions.py` | Downloads auction prints and split factors |

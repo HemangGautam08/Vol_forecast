@@ -3,7 +3,8 @@
 B3 = day_fc x share_fc, where each part adjusts B2's 20-day median by recent surprises:
     day_fc   = mdv20 x exp(-u_hat), u = log(mdv20 / v_day),   lags day_1, day_2, day_5, mkt_1
     share_fc = s20 x exp(-p_hat),   p = log(s20 / share after 15:30), lags share_1, share_2, share_5
-One OLS per size bucket on non-index training days. A missing lag gives B3 = B2.
+One OLS per size bucket on non-index training days. A missing lag leaves that part unadjusted
+(day_fc = mdv20 or share_fc = s20); with both parts missing, B3 = B2.
 Past index days enter the lags at their normal volume and share (mdv20, s20).
 """
 import numpy as np

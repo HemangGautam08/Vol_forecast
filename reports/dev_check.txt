@@ -1,0 +1,60 @@
+DEVELOPMENT CHECK: forecast of volume after 15:30
+
+Target       volume from 15:30 to the close (continuous trading + closing auction), forecast at 15:30
+B2           20-day median daily volume (mdv20) x 20-day median share after 15:30 (headline baseline)
+B3           B2 adjusted by the surprises of the last 1, 2 and 5 days (nothing from today)
+B1           today's volume to 15:30, scaled to the close at the usual pace
+Model        B3 updated with today's volume (last 5 to 120 minutes and the opening auction)
+RMSE         RMSE of log(forecast / actual), weighted by USDMDV (mdv20 x previous close), lower is better
+Model vs X   1 - RMSE(Model) / RMSE(X)
+[B3]         index days (quarterly, Russell, MSCI): the forecast is B3, not the model
+*            fewer than 10 days
+
+Dev check    fit 2022-03-01 to 2022-12-31, scored 2023-01-03 to 2024-06-28 (372 days, 18,600 stock-days)
+
+1. Development check
+--------------------
+Model RMSE 0.273: 25.5% better than B2, 17.5% better than B3, 11.6% better than B1
+
+                                       ---------- RMSE -----------   -------- Model vs --------
+                                 Days      B2     B3     B1  Model         B2       B3       B1
+  All stock-days                 372    0.366  0.331  0.309  0.273      25.5%    17.5%    11.6%
+Size bucket
+  mega (25 stocks)               372    0.363  0.328  0.304  0.270      25.6%    17.7%    11.2%
+  large (15 stocks)              372    0.397  0.357  0.353  0.300      24.3%    15.8%    15.0%
+  mid (10 stocks)                372    0.406  0.369  0.379  0.323      20.4%    12.3%    14.7%
+Day type
+  normal                         346    0.312  0.278  0.260  0.208      33.2%    25.1%    19.8%
+  monthly option expiry           12    0.548  0.510  0.446  0.385      29.8%    24.6%    13.7%
+  quarterly expiry [B3]            6*   1.047  0.932  0.825  0.932      11.0%        -   -12.9%
+  Russell reconstitution [B3]      2*   0.624  0.655  0.680  0.655      -5.0%        -     3.6%
+  MSCI review [B3]                 6*   0.868  0.830  0.829  0.830       4.4%        -    -0.1%
+Part of the volume after 15:30
+  continuous 15:30-15:59         372    0.350  0.310  0.250  0.215      38.6%    30.7%    14.0%
+  closing auction                372    0.461  0.446  0.470  0.438       5.1%     1.7%     6.8%
+B3 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 with no opening auction.
+
+2. B3 coefficients, fit 2022-03-01 to 2022-12-31
+------------------------------------------------
+One OLS per size bucket on non-index days. Each lag is a surprise against today's mdv20
+(day part) or 20-day median share after 15:30 (share part). A positive coefficient means
+busier recent days raise the forecast.
+
+Day forecast: target log(mdv20 / today's daily volume)
+                               mega  large    mid
+constant                      0.012  0.009  0.009
+last day (day_1)              0.374  0.353  0.362
+last 2 days (day_2)           0.128  0.171  0.115
+last 5 days (day_5)           0.213  0.118  0.175
+all stocks, last day (mkt_1)  0.156  0.246  0.265
+stock-days in the fit         5,075  3,045  2,030
+R2 in sample                  0.361  0.329  0.327
+
+Late share forecast: target log(median share / today's share after 15:30)
+                        mega  large    mid
+constant               0.001  0.004  0.009
+last day (share_1)     0.033  0.051  0.062
+last 2 days (share_2)  0.160  0.102  0.094
+last 5 days (share_5)  0.201  0.222  0.081
+stock-days in the fit  5,075  3,045  2,030
+R2 in sample           0.055  0.044  0.022

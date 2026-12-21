@@ -1,5 +1,8 @@
-"""Fallback rule: use B2 instead of the model on index days (quarterly expiry, Russell, MSCI)
-and when a model input is missing (no opening auction before 15:30).
+"""Fallback rule: the final forecast is B3 (src/prior_day.py) instead of the model
+  F1  on index days (quarterly expiry, Russell, MSCI): too few of them to fit a model, and their
+      closing auction share is two to three times a normal day's (reports/data_checks.txt,
+      section 5);
+  F2  when a model input is missing (no opening auction before 15:30).
 """
 import sys
 from pathlib import Path
@@ -13,9 +16,9 @@ from src.model import BASE, FEATURES, INDEX_DAYS
 def apply_fallback(p):
     """Add the final forecast F, its continuous and auction parts, and fallback_reason.
 
-    Expects M from model.apply_forecast, which already equals B2 where the model gave no
-    prediction, and the FEATURES columns. Records why B2 was used and splits F into continuous
-    and auction parts in B2's proportions."""
+    Expects M from model.apply_forecast, which already equals B3 where the model gave no
+    prediction, and the FEATURES columns. Records why B3 was used and splits F into continuous
+    and auction parts in B3's proportions. Used by run_test.py and report.py."""
     p = p.copy()
     reason = pd.Series(pd.NA, index=p.index, dtype="object")
     index_day = p["day_type"].isin(INDEX_DAYS)

@@ -49,13 +49,13 @@ def main():
     daily = fetch_daily(members)
     missing = sorted(set(members) - set(daily["ticker"]))
 
-    # 3. rank on Q4 2021 median dollar volume
+    # rank on Q4 2021 median dollar volume, i.e. with data from before the sample
     q4 = daily[(daily["date"] >= config.UNIVERSE_RANK_START) & (daily["date"] <= config.UNIVERSE_RANK_END)]
     liq = (q4.assign(dollar_vol=q4["close"] * q4["volume"])
              .groupby("ticker")["dollar_vol"].median()
              .rename("median_dollar_vol_q4_2021"))
 
-    # 4. dual-class: drop the less liquid class
+    # dual-class companies: keep only the more liquid share class
     dropped_dual = []
     for a, b in config.DUAL_CLASS:
         if a in liq.index and b in liq.index:
@@ -66,7 +66,7 @@ def main():
     rank = liq.sort_values(ascending=False).to_frame()
     rank["rank"] = np.arange(1, len(rank) + 1)
 
-    # 5. survival: bars on at least MIN_SESSION_COVERAGE of sessions, including the last one
+    # survival: bars on at least MIN_SESSION_COVERAGE of sessions, including the last one
     sample_days = sessions(config.SAMPLE_START, config.SAMPLE_END)
     sample_days = sample_days[sample_days <= daily["date"].max()]
     in_sample = daily[daily["date"].isin(sample_days)]
@@ -76,7 +76,7 @@ def main():
     rank["last_date"] = last.reindex(rank.index)
     rank["survives"] = (rank["coverage"] >= config.MIN_SESSION_COVERAGE) & (rank["last_date"] == sample_days[-1])
 
-    # 6. random draw within each band, seeded so the universe can be rebuilt exactly
+    # random draw within each band, so the names are not hand-picked; seeded so the draw can be rebuilt
     rng = np.random.default_rng(config.SEED)
     picks, report = [], []
     for bucket, ((lo, hi), n) in config.BANDS.items():

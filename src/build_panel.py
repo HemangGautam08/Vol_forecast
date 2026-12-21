@@ -1,6 +1,7 @@
 """Build one row per stock-day from the raw downloads: volumes before and after 15:30, the
 opening and closing auctions, and trailing 20-day medians that use earlier days only.
-Unusable stock-days (half days, no closing print, no daily bar) go to exclusions.parquet.
+Unusable stock-days (non-session dates, half days, no closing print, no daily bar) go to
+exclusions.parquet.
 """
 import sys
 from pathlib import Path
@@ -62,8 +63,10 @@ def auction_volumes(factors):
     n_{kind}_prints      number of those prints
     t_{kind}_auc         time of the largest print
 
-    Sizes from the auctions endpoint are raw shares; they are multiplied by the day's split factor
-    (1 where none is saved) to match the split-adjusted minute bars.
+    The largest print is taken rather than the sum: the listing exchange's cross can be reported
+    more than once, and other venues report small matches with the same condition code, so a sum
+    would overcount. Sizes from the auctions endpoint are raw shares; they are multiplied by the
+    day's split factor (1 where none is saved) to match the split-adjusted minute bars.
     """
     a = pd.read_parquet(AUC)
     a = a.merge(factors, on=["ticker", "date"], how="left")
@@ -131,9 +134,10 @@ def main():
     p = p[p["exclude_reason"].isna()].drop(columns=["exclude_reason", "half_day"])
     assert (p["v_pre"] > 0).all(), "a stock-day with no volume before 15:30 reached the panel"
 
-    # trailing statistics on valid days only, each from the previous TRAIL valid days
+    # trailing statistics on valid days only, each from the previous TRAIL valid days.
+    # s_<x>_med20 is the median, over those days, of window x's share of the day's volume.
     p = p.sort_values(["ticker", "date"]).reset_index(drop=True)
-    p["adv20"] = trailing_median(p, "v_day")
+    p["mdv20"] = trailing_median(p, "v_day")
     for share, num in [("s_after", "v_after"), ("s_pre", "v_pre"), ("s_5", "v_5"), ("s_10", "v_10"),
                        ("s_30", "v_30"), ("s_60", "v_60"), ("s_120", "v_120"),
                        ("s_open", "v_open_auc"), ("s_close_auc", "v_close_auc")]:

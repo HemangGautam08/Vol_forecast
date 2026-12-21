@@ -12,12 +12,12 @@ def sessions(start, end):
 
 
 def last_finished_session():
-    """Latest session whose bars are complete and older than the free plan's 15-minute block."""
+    """Latest session whose bars are complete. The free plan does not serve the most recent
+    15 minutes, so a session only counts once it closed at least 30 minutes ago."""
     now = pd.Timestamp.now(tz=config.TZ)
     today = now.tz_localize(None).normalize()
     days = sessions(config.UNIVERSE_RANK_START, config.SAMPLE_END)
     days = days[days <= today]
-    # a session counts as finished 30 minutes after a 16:00 close
     if days[-1] == today and now.hour * 60 + now.minute < 16 * 60 + 30:
         days = days[:-1]
     return days[-1]

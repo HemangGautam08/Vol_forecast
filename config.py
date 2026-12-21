@@ -29,8 +29,8 @@ BANDS = {                            # rank range (inclusive) by median dollar v
     "large": ((101, 250), 15),
     "mid": ((351, 500), 10),
 }
-SEED = 20261218
-# Second share class dropped when both classes are members; the more liquid one is kept.
+SEED = 20261218                      # seed for the draw within each band, so the universe can be rebuilt
+# Share classes of the same company: when both are members, only the more liquid class is kept.
 DUAL_CLASS = [("GOOG", "GOOGL"), ("FOX", "FOXA"), ("NWS", "NWSA"),
               ("DISCA", "DISCK"), ("UA", "UAA")]
 # A name must have bars on at least this share of sessions in the sample to count as surviving.

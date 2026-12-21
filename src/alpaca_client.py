@@ -78,7 +78,8 @@ class Alpaca:
 
     def bars(self, symbols, timeframe, start, end, adjustment=config.ADJUSTMENT):
         """Bars for several symbols, all pages. Feed and as-of date come from config so every
-        download uses the same settings; fetch_splits also asks for adjustment="raw"."""
+        download uses the same settings. fetch_auctions.fetch_splits also requests
+        adjustment="raw" to derive the split factors."""
         params = {
             "symbols": ",".join(symbols),
             "timeframe": timeframe,

@@ -35,6 +35,8 @@ def flatten(got):
 
 
 def fetch_auctions():
+    """All opening and closing auction prints for the universe over the sample, saved to
+    auctions.parquet. The cross itself is selected later, in build_panel."""
     tickers = pd.read_csv(config.REPO / "universe.csv")["ticker"].tolist()
     end = safe_end()
     client = Alpaca()

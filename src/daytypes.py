@@ -12,10 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import config
 
 # Russell reconstitution: effective after the close on these days.
-# June: last Friday of June per FTSE Russell rules, plus the December 2026 reconstitution.
+# June: the fourth Friday of June in every sample year, plus the December 2026 reconstitution.
 RUSSELL = ["2022-06-24", "2023-06-23", "2024-06-28", "2025-06-27", "2026-06-26", "2026-12-11"]
 
-# MSCI index reviews: the day at whose close the changes are implemented, as announced by MSCI.
+# MSCI index reviews: the day at whose close the changes are implemented, as announced by MSCI
+# for each review.
 MSCI = ["2022-02-28", "2022-05-31", "2022-08-31", "2022-11-30",
         "2023-02-28", "2023-05-31", "2023-08-31", "2023-11-30",
         "2024-02-29", "2024-05-31", "2024-08-30", "2024-11-25",
@@ -24,6 +25,9 @@ MSCI = ["2022-02-28", "2022-05-31", "2022-08-31", "2022-11-30",
 
 
 def day_types(start=config.SAMPLE_START, end=config.SAMPLE_END):
+    """One row per NYSE session with its day_type and a half_day flag. Option expiry and
+    quarterly dates follow fixed calendar rules; Russell and MSCI dates come from the lists above.
+    All of these dates are published in advance, so using them at 15:30 is not look-ahead."""
     cal = mcal.get_calendar("XNYS")
     sched = cal.schedule(start, end)
     close_ny = sched["market_close"].dt.tz_convert(config.TZ)
@@ -49,7 +53,7 @@ def day_types(start=config.SAMPLE_START, end=config.SAMPLE_END):
         out.loc[out["date"].isin(dates), "day_type"] = label
     out.loc[out["half_day"], "day_type"] = "half_day"
 
-    # Russell and MSCI dates are typed by hand: fail loudly if one is not a trading day
+    # Russell and MSCI dates are hard-coded: fail loudly if one is not a trading day
     for name, dates in [("russell", russell), ("msci", msci)]:
         missing = dates[(dates >= pd.Timestamp(start)) & (dates <= pd.Timestamp(end)) & ~dates.isin(days)]
         if len(missing):

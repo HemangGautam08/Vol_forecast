@@ -1,8 +1,11 @@
-"""Add the two baseline forecasts to the panel.
+"""Add the two simple baseline forecasts, and the metric weight, to the panel.
 
-s is the stock's median share of daily volume after 15:30 over the previous 20 days.
-B2 = s * adv20 uses nothing from today; the model is measured against it.
-B1 = v_pre * s / (1 - s) scales today's volume up to 15:30 and is reported for comparison.
+s is the stock's median share of daily volume after 15:30 over the previous 20 days, and mdv20
+its median daily volume over the same days.
+B2 = s * mdv20 uses nothing from today. It is the headline baseline in the results, and the
+starting point that src/prior_day.py adjusts to build B3.
+B1 = v_pre * s / (1 - s) scales today's volume up to 15:30 at the usual pace. It is reported
+for comparison, as the simplest forecast that uses today's data.
 """
 import sys
 from pathlib import Path
@@ -14,14 +17,16 @@ import config
 
 
 def add_baselines(p):
+    """Add usdmdv, B1 and B2, each baseline also split into its closing auction (_auc) and
+    continuous (_cont) parts using the stock's median closing auction share."""
     # metric weight, known before the day: 20-day median volume x previous close
-    p["usdmdv"] = p["adv20"] * p["prev_close"]
+    p["usdmdv"] = p["mdv20"] * p["prev_close"]
     s = p["s_after_med20"]
     p["B1"] = p["v_pre"] * s / (1 - s)
-    p["B2"] = s * p["adv20"]
+    p["B2"] = s * p["mdv20"]
     p["B1_auc"] = p["v_pre"] * p["s_close_auc_med20"] / (1 - s)
     p["B1_cont"] = p["B1"] - p["B1_auc"]
-    p["B2_auc"] = p["s_close_auc_med20"] * p["adv20"]
+    p["B2_auc"] = p["s_close_auc_med20"] * p["mdv20"]
     p["B2_cont"] = p["B2"] - p["B2_auc"]
     return p
 

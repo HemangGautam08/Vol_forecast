@@ -40,8 +40,6 @@ make results                            # baselines, model, test run, reports/re
 make dev                                # development check only, reports/dev_check.txt
 ```
 
-The downloads stay under the free plan's rate limit. `fetch_bars` resumes where it stopped if interrupted.
-
 ## Layout
 
 ```

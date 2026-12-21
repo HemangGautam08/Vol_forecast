@@ -47,7 +47,10 @@ def main():
             m_days = m_days[~m_days.isin(have)]
             if len(m_days) == 0:
                 continue
-        frames = [fetch_day(client, tickers, d) for d in m_days]
+        frames = [f for f in (fetch_day(client, tickers, d) for d in m_days) if not f.empty]
+        if not frames:
+            print(f"{m}: no bars returned, skipped")
+            continue
         df = pd.concat(frames, ignore_index=True)
         df["ts"] = utc_to_ny_naive(df["ts"])
         df = df[["ticker", "ts", "open", "high", "low", "close", "volume", "trades", "vwap"]]

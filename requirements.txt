@@ -5,5 +5,3 @@ requests>=2.31
 python-dotenv>=1.0
 statsmodels>=0.14
 pandas_market_calendars>=4.4
-matplotlib>=3.8
-jupyter

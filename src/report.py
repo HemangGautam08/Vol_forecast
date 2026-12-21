@@ -74,7 +74,7 @@ def results_block(df, title):
                        f"{r['RMSE F']:>6.3f}   {pct(r['better than B2']):>8} {vs_b3:>8} {pct(r['better than B1']):>8}")
     reasons = df["fallback_reason"].value_counts()
     out.append(f"B3 used instead of the model on {reasons.sum():,} of {len(df):,} stock-days: "
-               f"{reasons.get('F1 index day', 0):,} index days, {reasons.get('F2 missing input', 0):,} with no opening auction.")
+               f"{reasons.get('F1 index day', 0):,} index days, {reasons.get('F2 missing input', 0):,} with a missing opening-auction input.")
     return out
 
 
@@ -88,7 +88,8 @@ def model_coef_block(coef, title):
     return [title, "-" * len(title),
             "Target log(B3 / actual volume after 15:30). One OLS per size bucket. Features are",
             "surprises against B3's day forecast x the usual share of the day in that window, clipped",
-            "to +/-3. A positive coefficient means a busier window raises the forecast. R2 is out of",
+            "to +/-3. Roughly, a positive coefficient means a busier window raises the forecast (the windows",
+            "are nested, so the coefficients are not separate effects). R2 is out of",
             "sample, of log(B3 / actual) on test days where the model was used; \"all\" pools the buckets.",
             "",
             c.to_string()]

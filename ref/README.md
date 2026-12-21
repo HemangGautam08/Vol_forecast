@@ -5,3 +5,39 @@
 Source: `S&P 500 Historical Components & Changes (Updated).csv` from github.com/fja05680/sp500 (MIT licence), repo state of 7 Sep 2026. We read the list directly from this file: it holds one row per date with the full membership, and we took the last row dated on or before 31 Dec 2021 (20 Dec 2021). We did not rebuild it from changes. (The repo's own author compiled the file from Wikipedia, so its accuracy depends on that source.)
 
 Tickers are as they were in Dec 2021 (for example FB, not META). The fetch code passes `asof=2021-12-31` to Alpaca so each ticker is followed through later renames.
+
+## Index event dates
+
+The Russell and MSCI dates hard-coded in `src/daytypes.py` come from the index providers' announcements. Every MSCI date and both 2026 Russell dates were checked against the linked source.
+
+**MSCI.** Each review's results announcement states "All changes will be implemented as of the close of" the date listed. The Feb 2022 date comes from MSCI's pre-announcement of that review.
+
+| Review | Effective at close | Source |
+| --- | --- | --- |
+| Feb 2022 | 2022-02-28 | [MSCI investor relations](https://ir.msci.com/node/18766) |
+| May 2022 | 2022-05-31 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2022-5-12-msci-equity-indexes-may-2022-index-review) |
+| Aug 2022 | 2022-08-31 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2022-8-11-msci-equity-indexes-august-2022-index-review) |
+| Nov 2022 | 2022-11-30 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2022-11-10-msci-equity-indexes-november-2022-index-review) |
+| Feb 2023 | 2023-02-28 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2023-2-9-msci-equity-indexes-february-2023-index-review) |
+| May 2023 | 2023-05-31 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2023-5-11-msci-equity-indexes-may-2023-index-review) |
+| Aug 2023 | 2023-08-31 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-august-2023-index-x0xq3c29p9ik.html) |
+| Nov 2023 | 2023-11-30 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2023-11-14-msci-equity-indexes-november-2023-index-review) |
+| Feb 2024 | 2024-02-29 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-february-2024-index-qhycebf3ktof.html) |
+| May 2024 | 2024-05-31 | [Business Wire release](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2024-5-14-msci-equity-indexes-may-2024-index-review) |
+| Aug 2024 | 2024-08-30 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-august-2024-index-6iv6rwqaqoik.html) |
+| Nov 2024 | 2024-11-25 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-november-2024-index-yukxbmo1f9d1.html) |
+| Feb 2025 | 2025-02-28 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-february-2025-index-l37b19dbwdst.html) |
+| May 2025 | 2025-05-30 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-may-2025-index-pbohsa1bps65.html) |
+| Aug 2025 | 2025-08-26 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-august-2025-index-wes0v167jmoq.html) |
+| Nov 2025 | 2025-11-24 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-november-2025-index-m3kwas9podh7.html) |
+| Feb 2026 | 2026-02-27 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-february-2026-index-7n36p73gkhrr.html) |
+| May 2026 | 2026-05-29 | [Business Wire release](https://www.stocktitan.net/news/MSCI/msci-equity-indexes-may-2026-index-t4qccq9p0lp5.html) |
+| Aug 2026 | 2026-08-31 | [MSCI investor relations](https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-august-2026-index-review) |
+| Nov 2026 | 2026-11-30 | [MSCI investor relations](https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-november-2026-index-review) |
+
+**Russell.** June reconstitutions take effect after the close on the fourth Friday of June: 2022-06-24, 2023-06-23, 2024-06-28, 2025-06-27 ([Russell reconstitution calendar](https://www.lseg.com/en/ftse-russell/russell-reconstitution)). 2026 dates:
+
+| Reconstitution | Effective after close | Source |
+| --- | --- | --- |
+| June 2026 | 2026-06-26 | [FTSE Russell 2026 schedule](https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/russell-reconstitution-2026-schedule) |
+| December 2026 (first semi-annual) | 2026-12-11 | [FTSE Russell December 2026 schedule](https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule) |

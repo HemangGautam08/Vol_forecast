@@ -1,0 +1,70 @@
+Forecast of volume from 15:30 to the close (continuous trading plus closing auction)
+
+Periods
+  development   2022-03-01 to 2024-06-28, 583 days, 29,150 stock-days
+  dev check     model fit 2022-03-01 to 2022-12-31, scored 2023-01-01 to 2024-06-28
+  test          2024-07-01 to 2026-12-17, 613 days, 30,624 stock-days; model fit once on the whole development period
+
+Definitions
+  model   B2 x exp(-predicted log(B2 / actual))
+  B2      usual share of the day after 15:30 x 20-day median daily volume (uses nothing from today)
+  B1      today's volume to 15:30, scaled to the close at the usual pace
+  RMSE    dollar-weighted RMSE of log(forecast / actual)
+  The model is fit on normal and monthly expiry days. On index days (quarterly expiry, Russell,
+  MSCI) and when an input is missing (no opening auction before 15:30) the forecast is B2.
+
+1. Test results
+                              days RMSE model RMSE B2 better than B2 RMSE B1 better than B1                   note
+all                            613      0.281   0.365          23.0%   0.321          12.7%                       
+bucket: mega                   613      0.280   0.364          23.1%   0.319          12.3%                       
+bucket: large                  613      0.288   0.372          22.5%   0.344          16.2%                       
+bucket: mid                    613      0.315   0.402          21.7%   0.386          18.6%                       
+day type: normal               571      0.217   0.321          32.4%   0.276          21.4%                       
+day type: monthly_opex          20      0.276   0.371          25.7%   0.309          10.7%                       
+day type: quarterly              9      1.137   1.137           0.0%   0.976         -16.4%  uses B2; too few days
+day type: russell                3      0.863   0.863           0.0%   0.808          -6.8%  uses B2; too few days
+day type: msci                  10      0.765   0.765           0.0%   0.844           9.3%                uses B2
+part: continuous 15:30-15:59   613      0.239   0.368          35.0%   0.269          11.0%                       
+part: closing auction          613      0.392   0.423           7.3%   0.436          10.1%                       
+B2 used instead of the model on 1,104 of 30,624 stock-days: 1,100 index days, 4 missing input
+
+2. Development check
+                              days RMSE model RMSE B2 better than B2 RMSE B1 better than B1                   note
+all                            372      0.281   0.366          23.1%   0.309           8.8%                       
+bucket: mega                   372      0.278   0.363          23.4%   0.304           8.5%                       
+bucket: large                  372      0.313   0.397          21.1%   0.353          11.5%                       
+bucket: mid                    372      0.333   0.406          18.1%   0.379          12.3%                       
+day type: normal               346      0.208   0.312          33.4%   0.260          20.0%                       
+day type: monthly_opex          12      0.386   0.548          29.5%   0.446          13.3%                       
+day type: quarterly              6      1.047   1.047           0.0%   0.825         -26.9%  uses B2; too few days
+day type: russell                2      0.624   0.624           0.0%   0.680           8.2%  uses B2; too few days
+day type: msci                   6      0.868   0.868           0.0%   0.829          -4.7%  uses B2; too few days
+part: continuous 15:30-15:59   372      0.218   0.350          37.6%   0.250          12.7%                       
+part: closing auction          372      0.444   0.461           3.8%   0.470           5.5%                       
+B2 used instead of the model on 723 of 18,600 stock-days: 700 index days, 23 missing input
+
+3. Baselines on the development period
+                              days RMSE B2 RMSE B1          note
+all                            583   0.360   0.304              
+bucket: mega                   583   0.357   0.300              
+bucket: large                  583   0.393   0.348              
+bucket: mid                    583   0.411   0.375              
+day type: normal               543   0.313   0.261              
+day type: monthly_opex          18   0.478   0.399              
+day type: quarterly             10   1.030   0.800              
+day type: russell                3   0.603   0.651  too few days
+day type: msci                   9   0.826   0.805  too few days
+part: continuous 15:30-15:59   583   0.347   0.249              
+part: closing auction          583   0.455   0.465              
+
+4. Coefficients (fit on the development period), target log(B2 / actual)
+                    mega  large    mid    all
+const              0.013  0.015  0.011       
+lag_5              0.072  0.048  0.028       
+lag_10             0.046  0.078  0.051       
+lag_30             0.189  0.091  0.115       
+lag_60            -0.016  0.019  0.025       
+lag_120            0.238  0.293  0.285       
+open               0.093  0.098  0.095       
+n (dev rows)      14,018  8,403  5,606       
+R2 out of sample   0.543  0.503  0.496  0.540

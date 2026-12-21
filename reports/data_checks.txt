@@ -1,0 +1,154 @@
+
+== 1 stock-days per ticker (fewest first) ==
+sessions in panel: 1235
+ticker
+JNJ     1232
+HD      1233
+FFIV    1233
+BAC     1233
+BEN     1233
+HUM     1234
+INTC    1234
+LUV     1234
+MCO     1234
+MRNA    1234
+
+== 2 closing prints flagged '6' per stock-day and sum of prints / largest print, by year ==
+     prints per stock-day        sum / largest       
+                   median   mean        median   mean
+date                                                 
+2022                  1.0  1.436           1.0  1.301
+2023                  1.0  1.153           1.0  1.116
+2024                  1.0  1.027           1.0  1.003
+2025                  1.0  1.018           1.0  1.000
+2026                  1.0  1.022           1.0  1.000
+(the panel uses the largest print; anything above 1 is other venues' small matches)
+
+== 3a 16:00 bar volume / closing cross (>= 2 means Alpaca's bars count the cross twice) ==
+count    61719.00
+mean         1.24
+std         10.31
+min          0.00
+1%           0.00
+25%          1.08
+50%          1.14
+75%          1.32
+99%          2.59
+max       2558.08
+
+== 3 closing auction volume above the 16:00 bar volume ==
+7718 of 61719 stock-days (12.5%); nonzero means some prints land after 16:00:59
+ticker
+CVX    911
+XOM    891
+PFE    720
+WFC    666
+DD     629
+TGT    616
+HUM    555
+HRL    510
+SYK    509
+MCO    507
+
+== 4 regular-session volume / Alpaca daily volume ==
+           1%    50%    99%    max
+bucket                            
+large   0.647  0.932  0.989  0.999
+mega    0.670  0.916  0.981  1.000
+mid     0.622  0.930  0.991  1.000
+lowest ratios:
+ticker       date day_type     v_day  v_daily_alpaca    ratio
+   GPC 2025-08-27   normal  493268.0         1924305 0.256336
+  PYPL 2026-10-19   normal 6944321.0        25789598 0.269268
+   UDR 2023-01-04   normal 1613455.0         5832869 0.276614
+   RTX 2024-05-03   normal 4484319.0        13324869 0.336538
+  GNRC 2026-09-16   normal  612780.0         1659449 0.369267
+   UDR 2022-04-20   normal 1064786.0         2838726 0.375093
+   HUM 2026-10-20   normal  755522.0         2011620 0.375579
+   TFX 2024-05-28   normal  422872.0         1116980 0.378585
+   GPC 2025-12-15   normal  851575.0         2209801 0.385363
+   TFX 2024-05-23   normal  404014.0         1042787 0.387437
+
+== 5 median closing auction share of the day ==
+day_type monthly_opex   msci normal quarterly russell
+bucket                                               
+large           14.9%  29.8%  14.0%     37.8%   32.9%
+mega            13.4%  27.6%  13.0%     37.1%   28.6%
+mid             18.5%  31.8%  16.0%     45.3%   32.5%
+
+== 6 median share of the day after 15:30 (continuous + auction) ==
+day_type monthly_opex   msci normal quarterly russell
+bucket                                               
+large           34.9%  50.1%  34.5%     52.8%   49.1%
+mega            28.7%  44.3%  28.6%     48.9%   44.9%
+mid             41.7%  54.3%  39.7%     61.2%   54.4%
+
+== 1a median minutes with a bar before 15:30 (of 360) and median price, fewest first ==
+        minutes_before_1530  price
+ticker                            
+TFX                   215.0  208.0
+JKHY                  261.0  170.0
+FFIV                  263.0  202.0
+CRL                   267.0  205.0
+URI                   295.0  660.0
+PH                    302.0  549.0
+MCO                   304.0  414.0
+GPC                   321.0  136.0
+GNRC                  323.0  154.0
+HUM                   329.0  383.0
+SYK                   344.0  315.0
+BRO                   348.0   72.0
+correlation of minutes with price across tickers: -0.31
+
+== 7 opening cross: share of stock-days with one before 15:30, and share printed late ==
+all: cross found 100.0%; after 09:31:00 7.1%; after 09:35:00 0.4%; printed at or after 15:30 (set missing): 0
+seconds after 09:30, quantiles: {0.5: 1.0, 0.9: 19.5, 0.99: 245.8, 1.0: 837.4}
+by ticker, latest opens first:
+       has_cross after_09:31 after_09:35
+ticker                                  
+XOM        99.9%       77.7%        3.9%
+WFC       100.0%       69.9%        6.2%
+DD         99.9%       64.7%        1.9%
+CVX        99.9%       41.7%        0.3%
+PFE       100.0%       15.5%        0.7%
+TGT        99.9%       15.5%        0.4%
+UAA       100.0%       11.3%        2.3%
+MCO        99.8%       10.9%        1.2%
+HUM        99.9%        9.2%        1.7%
+SLB       100.0%        6.9%        0.0%
+SYK        99.9%        6.7%        1.5%
+HPQ        99.9%        4.3%        0.0%
+fewest crosses:
+       has_cross after_09:31 after_09:35
+ticker                                  
+MCO        99.8%       10.9%        1.2%
+JNJ        99.9%        0.4%        0.0%
+HD         99.9%        1.3%        0.0%
+GNRC       99.9%        1.1%        0.0%
+VZ         99.9%        1.1%        0.0%
+
+== 8 excluded stock-days by reason ==
+exclude_reason
+half_day            500
+no_closing_print     31
+by ticker (top 10):
+ticker
+JNJ     13
+BAC     12
+FFIV    12
+BEN     12
+HD      12
+MCO     11
+RTX     11
+LUV     11
+GPC     11
+AMAT    11
+
+== 9 sessions by day type and period ==
+period        dev  test  warmup
+day_type                       
+monthly_opex   18    20       2
+msci            9    10       1
+normal        543   571      36
+quarterly      10     9       0
+russell         3     3       0

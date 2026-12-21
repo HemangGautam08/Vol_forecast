@@ -1,0 +1,60 @@
+Candidates: 505 S&P 500 members on 2021-12-31
+No Alpaca data: 0 (none)
+Dual-class dropped: GOOG, FOX, NWS, DISCK, UA
+Ranked: 500
+Sample sessions checked: 1245 (2022-01-03 to 2026-12-17)
+mega: ranks 1-50, 50 names, 0 fail survival (none), drew 25
+large: ranks 101-250, 150 names, 7 fail survival (VIAC, PXD, EA, INFO, WBA, MRO, SIVB), drew 15
+mid: ranks 351-500, 150 names, 16 fail survival (K, AES, CTLT, HOLX, IPG, CDAY, JNPR, CMA, DRE, TECH, DISH, ABMD, NLSN, PBCT, OGN, SEE), drew 10
+
+ticker bucket  rank  median_dollar_vol_q4_2021  coverage  last_date
+  NVDA   mega     3               1.231645e+10       1.0 2026-12-17
+  AMZN   mega     4               1.082404e+10       1.0 2026-12-17
+   AMD   mega     6               7.369761e+09       1.0 2026-12-17
+    FB   mega     7               7.320157e+09       1.0 2026-12-17
+ GOOGL   mega     8               4.679582e+09       1.0 2026-12-17
+  PYPL   mega     9               3.086303e+09       1.0 2026-12-17
+  MRNA   mega    10               2.960590e+09       1.0 2026-12-17
+     V   mega    11               2.342529e+09       1.0 2026-12-17
+   BAC   mega    13               1.983539e+09       1.0 2026-12-17
+    MA   mega    17               1.757795e+09       1.0 2026-12-17
+   PFE   mega    18               1.746916e+09       1.0 2026-12-17
+  INTC   mega    19               1.646904e+09       1.0 2026-12-17
+  ADBE   mega    21               1.569186e+09       1.0 2026-12-17
+  QCOM   mega    23               1.437940e+09       1.0 2026-12-17
+   JNJ   mega    26               1.372230e+09       1.0 2026-12-17
+   XOM   mega    28               1.304830e+09       1.0 2026-12-17
+    HD   mega    30               1.269375e+09       1.0 2026-12-17
+   CVX   mega    31               1.251713e+09       1.0 2026-12-17
+   WFC   mega    33               1.174509e+09       1.0 2026-12-17
+    VZ   mega    39               1.093039e+09       1.0 2026-12-17
+ CMCSA   mega    40               1.076531e+09       1.0 2026-12-17
+  AMAT   mega    41               1.055602e+09       1.0 2026-12-17
+   WMT   mega    42               1.053859e+09       1.0 2026-12-17
+   TGT   mega    49               8.836223e+08       1.0 2026-12-17
+  INTU   mega    50               8.817742e+08       1.0 2026-12-17
+   RTX  large   112               4.358020e+08       1.0 2026-12-17
+   COF  large   116               4.296859e+08       1.0 2026-12-17
+   LUV  large   125               3.890160e+08       1.0 2026-12-17
+   SLB  large   131               3.753449e+08       1.0 2026-12-17
+   HUM  large   143               3.499612e+08       1.0 2026-12-17
+    CB  large   146               3.461075e+08       1.0 2026-12-17
+   SYK  large   157               3.322131e+08       1.0 2026-12-17
+   HPQ  large   186               2.826619e+08       1.0 2026-12-17
+  GNRC  large   192               2.734716e+08       1.0 2026-12-17
+   ETN  large   203               2.621320e+08       1.0 2026-12-17
+   MCO  large   207               2.567401e+08       1.0 2026-12-17
+    DD  large   235               2.233362e+08       1.0 2026-12-17
+    PH  large   238               2.227502e+08       1.0 2026-12-17
+  ROST  large   243               2.180769e+08       1.0 2026-12-17
+   URI  large   245               2.175116e+08       1.0 2026-12-17
+   CRL    mid   354               1.341297e+08       1.0 2026-12-17
+   TFX    mid   370               1.257164e+08       1.0 2026-12-17
+   UAA    mid   380               1.193186e+08       1.0 2026-12-17
+  FFIV    mid   421               9.839922e+07       1.0 2026-12-17
+   UDR    mid   440               9.078567e+07       1.0 2026-12-17
+   BRO    mid   442               9.052882e+07       1.0 2026-12-17
+   HRL    mid   445               9.002375e+07       1.0 2026-12-17
+   BEN    mid   461               8.292369e+07       1.0 2026-12-17
+   GPC    mid   465               8.047251e+07       1.0 2026-12-17
+  JKHY    mid   466               8.045231e+07       1.0 2026-12-17

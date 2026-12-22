@@ -2,7 +2,7 @@
 
 `sp500_members_2021-12-31.csv`: S&P 500 members on 31 Dec 2021 (505 tickers, the list in force after the 20 Dec 2021 change; the next change was 10 Jan 2022).
 
-Source: [`S&P 500 Historical Components & Changes (Updated).csv`](https://github.com/fja05680/sp500/blob/a2430f2af0c79ddf0748e91de11bdeb1616ab5a7/S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv) from the fja05680/sp500 repository on GitHub (MIT licence), in the version of 7 Sep 2026. The file has one row per date with the full membership. We took the last row dated on or before 31 Dec 2021, which is 20 Dec 2021, and changed nothing in it. The repository renamed its files in December 2026, so the link points to the version we used. The 20 Dec 2021 row in the current file (`S&P 500 Historical Components.csv`) has the same 505 tickers.
+Source: [`S&P 500 Historical Components & Changes (Updated).csv`](https://github.com/fja05680/sp500/blob/a2430f2af0c79ddf0748e91de11bdeb1616ab5a7/S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv) from the fja05680/sp500 repository on GitHub (MIT licence), in the version of 7 Sep 2026. The file has one row per date with the full membership. We took the last row dated on or before 31 Dec 2021, which is 20 Dec 2021, and changed nothing in it. 
 
 Tickers are as they were in Dec 2021 (for example FB, not META). The fetch code passes `asof=2021-12-31` to Alpaca so each ticker is followed through later renames.
 

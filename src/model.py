@@ -1,14 +1,7 @@
-"""The 15:30 model: an intraday update of B3 using today's volume up to 15:29:59.
-
-A surprise is log(expected / actual volume). The target is the surprise of B3 over the rest of
-the day, y = log(B3 / v_after). The features are the surprises over the last 5, 10, 30, 60 and
-120 minutes before 15:30 and at the opening auction, each measured against B3's daily volume
-forecast (day_fc) times the stock's usual share of the day in that window. One OLS per size bucket;
-the forecast is B3 x exp(-y_hat).
-
-B3 (src/prior_day.py) is fitted on the same training window as this model. Running this module gives
-the development check: fit DEV_START to TRAIN_END, score VALID_START to DEV_END. The test period
-is scored separately, by src/run_test.py.
+"""The 15:30 model: updates B3 with today's volume up to 15:29:59. One OLS per size bucket regresses
+y = log(B3 / v_after) on the volume surprises over the last 5, 10, 30, 60 and 120 minutes and at
+the opening auction; the forecast is B3 x exp(-y_hat). Running this module gives the development
+check; src/run_test.py scores the test period.
 """
 import sys
 from pathlib import Path
@@ -84,8 +77,8 @@ def apply_forecast(p, y_hat, name="M"):
     """Model on modelled days; the baseline on index days and wherever a feature is missing.
     The total is split into continuous and auction parts in the baseline's proportions.
 
-    exp(-y_hat) turns the predicted log(B3 / actual) back into a volume. The result is a median
-    forecast, which is what a log error rewards, so no bias correction is applied."""
+    exp(-y_hat) turns the predicted log(B3 / actual) back into a volume. No bias correction is
+    applied: the error is measured on logs, so the forecast targets the mean of log volume."""
     p[name] = np.where(y_hat.notna(), p[BASE] * np.exp(-y_hat.fillna(0)), p[BASE])
     p[f"{name}_cont"] = p[name] * p[f"{BASE}_cont"] / p[BASE]
     p[f"{name}_auc"] = p[name] * p[f"{BASE}_auc"] / p[BASE]
@@ -95,7 +88,7 @@ def apply_forecast(p, y_hat, name="M"):
 def main():
     if pd.Timestamp(config.DEV_END) >= pd.Timestamp(config.TEST_START):
         raise SystemExit("dev period overlaps the test period")
-    # development period only; the test period is scored once, in src/run_test.py
+    # development period only; src/run_test.py scores the test period
     p = pd.read_parquet(config.PROCESSED / "baselines.parquet")
     p = add_features(p[p["date"] <= config.DEV_END].copy(), config.DEV_START, TRAIN_END)
     p = apply_forecast(p, fit_then_score(p, FEATURES, config.DEV_START, TRAIN_END, VALID_START, config.DEV_END))

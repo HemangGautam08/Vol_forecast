@@ -57,7 +57,7 @@ def fetch_auctions():
 
     missing = set(tickers) - set(a["ticker"])
     print(f"saved {len(a):,} prints to {OUT}" + (f"; no data for {sorted(missing)}" if missing else ""))
-    # print which exchange supplied the largest print (normally the listing exchange)
+    # show which exchange supplied the largest print (normally the listing exchange)
     for kind, cond in (("open", "O"), ("close", "6")):
         k = a[(a["kind"] == kind) & has_condition(a["condition"], cond)]
         top = k.loc[k.groupby(["ticker", "date"])["size"].idxmax()]

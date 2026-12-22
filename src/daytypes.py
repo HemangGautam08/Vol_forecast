@@ -53,7 +53,7 @@ def day_types(start=config.SAMPLE_START, end=config.SAMPLE_END):
         out.loc[out["date"].isin(dates), "day_type"] = label
     out.loc[out["half_day"], "day_type"] = "half_day"
 
-    # Russell and MSCI dates are hard-coded: fail loudly if one is not a trading day
+    # Russell and MSCI dates are hard-coded: raise an error if one is not a trading day
     for name, dates in [("russell", russell), ("msci", msci)]:
         missing = dates[(dates >= pd.Timestamp(start)) & (dates <= pd.Timestamp(end)) & ~dates.isin(days)]
         if len(missing):

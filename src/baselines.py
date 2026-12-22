@@ -1,11 +1,7 @@
-"""Add the two simple baseline forecasts, and the metric weight, to the panel.
-
-s is the stock's median share of daily volume after 15:30 over the previous 20 days, and mdv20
-its median daily volume over the same days.
-B2 = s * mdv20 uses nothing from today. It is the headline baseline in the results, and the
-starting point that src/prior_day.py adjusts to build B3.
-B1 = v_pre * s / (1 - s) scales today's volume up to 15:30 at the usual pace. It is reported
-for comparison, as the simplest forecast that uses today's data.
+"""Add the B1 and B2 baselines and the metric weight usdmdv to the panel.
+B2 = s * mdv20 uses nothing from today; B1 = v_pre * s / (1 - s) scales today's volume up to 15:30.
+s is the stock's median share of daily volume after 15:30 and mdv20 its median daily volume, both
+over the previous 20 days. B2 is also the starting point for B3 (src/prior_day.py).
 """
 import sys
 from pathlib import Path

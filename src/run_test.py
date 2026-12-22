@@ -17,7 +17,7 @@ from src.model import FEATURES, INDEX_DAYS, add_features, apply_forecast, fit, f
 
 def oos_r2(t):
     """Out-of-sample R2 of the predicted surprise on test rows where the model was used,
-    dollar-weighted like the RMSE: 1 - sum w (y - y_hat)^2 / sum w (y - mean_w(y))^2."""
+    USDMDV-weighted like the RMSE: 1 - sum w (y - y_hat)^2 / sum w (y - mean_w(y))^2."""
     g = t[t["fallback_reason"].isna() & t["y_hat"].notna()]
     w, y, yh = g["usdmdv"], g["y"], g["y_hat"]
     ybar = np.sum(w * y) / np.sum(w)

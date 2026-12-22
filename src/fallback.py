@@ -1,9 +1,7 @@
-"""Fallback rule: the final forecast is B3 (src/prior_day.py) instead of the model
-  F1  on index days (quarterly expiry, Russell, MSCI): too few of them to fit a model, and their
-      closing auction share is two to three times a normal day's (reports/data_checks.txt,
-      section 6);
-  F2  when a model input is missing: no opening auction before 15:30, or fewer than 15 opening
-      prints in the previous 20 days, so the usual opening share is unknown.
+"""Fallback rule: the final forecast is B3 instead of the model on index days (quarterly expiry,
+Russell, MSCI), which are too few to fit and have unusually large closing auctions, and when the
+opening auction feature is missing (no opening cross before 15:30, or too few in the previous
+20 days to know the stock's usual opening share).
 """
 import sys
 from pathlib import Path

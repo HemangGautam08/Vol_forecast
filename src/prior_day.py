@@ -1,11 +1,6 @@
-"""B3: forecast of volume after 15:30, made from earlier days only (no data from today).
-
-B3 = day_fc x share_fc, where each part adjusts B2's 20-day median by recent surprises:
-    day_fc   = mdv20 x exp(-u_hat), u = log(mdv20 / v_day),   lags day_1, day_2, day_5, mkt_1
-    share_fc = s20 x exp(-p_hat),   p = log(s20 / share after 15:30), lags share_1, share_2, share_5
-One OLS per size bucket on non-index training days. A missing lag leaves that part unadjusted
-(day_fc = mdv20 or share_fc = s20); with both parts missing, B3 = B2.
-Past index days enter the lags at their normal volume and share (mdv20, s20).
+"""B3: forecast of volume after 15:30 from earlier days only. B3 = day_fc x share_fc, where B2's
+20-day median volume (mdv20) and late-day share (s20) are each adjusted by an OLS per size bucket
+on recent surprises. A part with a missing lag is left unadjusted, so with both missing B3 = B2.
 """
 import numpy as np
 import pandas as pd
@@ -22,7 +17,7 @@ def _trailing_sum(p, col, k):
 
 def add_interday_lags(p, index_days):
     """Add the targets day_y (u) and share_y (p) and the lag columns.
-    p must be sorted by ticker and date, since the lags are taken over preceding rows."""
+    Rows must be sorted by ticker and date, since the lags are taken over preceding rows."""
     s20 = p["s_after_med20"]
     idx = p["day_type"].isin(index_days)
     # a past index day counts with its normal volume and share, not its real ones, so a

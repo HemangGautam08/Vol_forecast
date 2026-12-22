@@ -1,0 +1,54 @@
+COSTS: sizing an order from each forecast
+
+Order         target share of the market x forecast of volume after 15:30
+Target        target share x actual volume after 15:30
+B2 to Model   defined in results.txt
+Perfect       an order sized from the actual volume
+Over 1.5x     share of stock-days where the order is more than 1.5 times the target (2x: twice)
+Shortfall     dollars not ordered because the forecast was too low / target dollars
+Excess        dollars ordered above the target because the forecast was too high / target dollars
+Ordered       total dollars ordered / target dollars = 100% - shortfall + excess
+Weights       dollars traded after 15:30 (shares x previous close), not USDMDV; impact uses dollars ordered
+Impact        0.142 x daily volatility x (order / actual volume)^0.6, in bps of dollars ordered
+Same dollars  orders scaled so that every forecast trades the same total (comparison only)
+[B3]          index days (quarterly, Russell, MSCI): the forecast is B3, not the model
+*             fewer than 10 days
+
+Test          2024-07-01 to 2026-12-17 (613 days, 30,624 stock-days)
+
+1. Order size against the target (the same for any target share)
+----------------------------------------------------------------
+            Over 1.5x    Over 2x  Shortfall     Excess    Ordered
+B2               8.7%       0.9%      19.7%       9.2%      89.5%
+B3               6.9%       0.5%      17.4%       9.3%      91.9%
+B1               8.5%       1.7%      14.9%      12.5%      97.6%
+Model            3.0%       0.1%      13.8%       7.7%      93.9%
+Perfect          0.0%       0.0%       0.0%       0.0%     100.0%
+
+2. Order size by day type
+-------------------------
+                                     -------- Over 1.5x --------   -------- Shortfall --------
+                               Days      B2     B3     B1  Model       B2     B3     B1  Model
+normal                         571     9.2%   7.2%   8.8%   3.0%    15.3%  13.0%  10.7%   9.4%
+monthly option expiry           20     6.2%   4.7%   9.7%   6.4%    24.0%  22.7%  14.1%  12.6%
+quarterly expiry [B3]            9*    0.0%   0.0%   0.0%   0.0%    69.7%  67.4%  61.9%  67.4%
+Russell reconstitution [B3]      3*    0.0%   0.0%   2.0%   0.0%    58.7%  57.0%  56.6%  57.0%
+MSCI review [B3]                10     0.0%   0.0%   0.0%   0.0%    52.8%  50.2%  54.3%  50.2%
+
+3. Market impact in bps, by target share of the market
+------------------------------------------------------
+          ---- As ordered -----   --- Same dollars ----
+               5%    10%    20%        5%    10%    20%
+B2           5.90   8.94  13.54      6.30   9.55  14.48
+B3           5.99   9.08  13.76      6.30   9.55  14.48
+B1           6.20   9.40  14.25      6.29   9.54  14.45
+Model        5.89   8.93  13.54      6.12   9.28  14.06
+Perfect      5.80   8.80  13.33      5.80   8.80  13.33
+
+4. Fees for a sell order, bps
+-----------------------------
+Average over the test period. The same for every forecast. Buys pay only the commission.
+SEC Section 31 fee                     0.155
+FINRA Trading Activity Fee             0.012
+Commission, IBKR Pro Fixed             0.369
+Commission, IBKR Pro Tiered, top tier  0.037

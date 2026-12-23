@@ -42,7 +42,7 @@ The model predicts how far B3 is likely to be from the actual volume after 15:30
 
 The model does not try to fit separate regressions for quarterly option expiry, Russell reconstitution or MSCI review days. On those days it uses B3 instead. It also uses B3 when an intraday input is missing: no opening-auction print by 15:30, or too few opening prints in the previous 20 sessions to set its usual share. Monthly option-expiry days are tracked separately in the reports, but are not part of this fallback rule.
 
-On quarterly expiry days B1 scores better than B3 (test RMSE 0.976 against 1.070; development 0.825 against 0.932), because the closing auction on those days is far larger than usual and only today's volume reflects it. A separate fallback for each day type was not adopted: the development period has only six quarterly expiry days, so choosing a baseline per day type would be fitted to very few observations and adds rules for little evidence. Using B1, or a dedicated quarterly-expiry adjustment, is a possible extension once more of these days are available.
+On quarterly expiry days B1 scores better than B3 (test RMSE 0.976 against 1.070; development 0.825 against 0.932), because the closing auction on those days is far larger than usual and only today's volume reflects it. A separate fallback for each day type was not adopted: the development period has only ten quarterly expiry days, so choosing a baseline per day type would be fitted to very few observations and adds rules for little evidence. Using B1, or a dedicated quarterly-expiry adjustment, is a possible extension once more of these days are available.
 
 ## Data and sample
 
